@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr" class="scroll-smooth">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Inverters, Explained: Quiet Performance Under Pressure | A100 СЕС Запоріжжя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="/css/main.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<link rel="stylesheet" href="/css/style.css?v=1778536274 }}">
+
+  <style>
+
+  
+     
+    .lm-input {
+      width: 100%; padding: .85rem 1.2rem; border-radius: 1rem;
+      background: rgba(255,255,255,.92); border: 1px solid #e5e7eb;
+      font-size: .875rem; color: #111827; outline: none;
+      transition: border-color .15s, box-shadow .15s; box-sizing: border-box;
+    }
+    .lm-input::placeholder { color: #9ca3af; }
+    .lm-input:focus { border-color: #fcd34d; box-shadow: 0 0 0 3px rgba(252,211,77,.22); }
+    .lm-input.err  { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.18); }
+
+     
+    #orderModal {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 640px) {
+      #orderModal { align-items: center; padding: 1.5rem; }
+    }
+    #orderModal.is-open { display: flex; }
+
+    #modalBackdrop {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.22);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      animation: fadeIn .25s ease forwards;
+    }
+    #modalPanel {
+      position: relative; width: 100%;
+      max-height: 96dvh; overflow-y: auto;
+      border-radius: 2.5rem 2.5rem 0 0;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+      border: 1px solid rgba(255,255,255,.82);
+      box-shadow: 0 32px 80px rgba(0,0,0,.15);
+      animation: slideUp .3s cubic-bezier(.22,.68,0,1.15) forwards;
+    }
+    @media (min-width: 640px) {
+      #modalPanel { max-width: 42rem; border-radius: 2.5rem; animation-name: popIn; }
+    }
+
+    @keyframes fadeIn  { from{opacity:0}  to{opacity:1} }
+    @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+    @keyframes popIn   { from{opacity:0;transform:scale(.95) translateY(1rem)} to{opacity:1;transform:scale(1) translateY(0)} }
+    @keyframes spin    { to{transform:rotate(360deg)} }
+    @keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+     
+    .cb-box {
+      width: 1.2rem; height: 1.2rem; border-radius: .35rem; flex-shrink: 0;
+      border: 1.5px solid #d1d5db; background: #fff; margin-top: .15rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .cb-box svg { opacity: 0; transition: opacity .1s; }
+    .cb-box.on { background: #fbbf24; border-color: #fbbf24; }
+    .cb-box.on svg { opacity: 1; }
+
+     
+    .qty-btn {
+      width: 2rem; height: 2rem; border-radius: 9999px;
+      border: 1px solid #e5e7eb; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .15s, color .15s;
+    }
+    .qty-btn:hover { background: #111827; color: #fff; }
+
+     
+    .av-ring {
+      background: conic-gradient(from 180deg,#fbbf24,#f59e0b,#fcd34d,#fbbf24);
+      padding: 2px; border-radius: 9999px; display: inline-block;
+    }
+
+     
+    #orderSuccess {
+      display: none; position: absolute; inset: 0; border-radius: 2.5rem;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2.5rem;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      animation: fadeIn .3s ease forwards;
+    }
+    #orderSuccess.show { display: flex; }
+
+     
+    .demo-card { cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .demo-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+  </style>
+
+
+      <script src="/js/main.js"></script>
+<script defer src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>[x-cloak] { display: none !important; }</style>
+
+
+
+</head>
+<body class="antialiased">
+  <div class="sun-glow"></div>
+  <div class="sky-drift"></div>
+  <header>
+    <header class="fixed top-0 w-full z-50 px-4 md:px-6 py-4" x-data="{ mobileMenuOpen: false }">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-full px-6 md:px-8 py-3 flex items-center justify-between transition-all" style="    z-index: 1000;
+    position: relative;">
+        
+        <div class="flex items-center gap-2 relative z-[60]">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-200 shadow-inner"></div>
+            <a class="text-xl font-medium tracking-tight" href="/">
+                A100
+            </a>
+        </div>
+
+        <div class="hidden lg:block">
+            
+  <ul class="flex items-center gap-6 text-sm font-medium text-gray-600">
+      <li class="relative group/main list-none" 
+          >
+        
+        <div class="flex items-center justify-between">
+            <a href="/sps/" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4">
+                Види СЕС
+            </a>
+            
+            
+                <svg class="w-4 h-4 opacity-40 group-hover/main:rotate-180 transition-transform" style="margin-left: 5px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            
+        </div>
+          <ul 
+            
+                class="absolute left-0 top-full hidden group-hover/main:block min-w-[220px] bg-white/95 backdrop-blur-md border border-gray-100 shadow-2xl py-2 rounded-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+            >
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/autonomous-sps" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Автономні СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/hybrid-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Гібридні СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/grid-tied-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Мережеві СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative group/main list-none" 
+          >
+        
+        <div class="flex items-center justify-between">
+            <a href="/sps/" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4">
+                СЕС під ключ
+            </a>
+            
+            
+                <svg class="w-4 h-4 opacity-40 group-hover/main:rotate-180 transition-transform" style="margin-left: 5px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            
+        </div>
+          <ul 
+            
+                class="absolute left-0 top-full hidden group-hover/main:block min-w-[220px] bg-white/95 backdrop-blur-md border border-gray-100 shadow-2xl py-2 rounded-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+            >
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/home-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Для дому</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/osbb-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Для ОСББ</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/business-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Для бізнесу</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/reserve-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span  style="font-weight: bold; color: black;" >Резервне живлення</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">СНЕ для квартир/офісів</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative group/main list-none" 
+          >
+        
+        <div class="flex items-center justify-between">
+            <a href="/products" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4">
+                Каталог
+            </a>
+            
+            
+                <svg class="w-4 h-4 opacity-40 group-hover/main:rotate-180 transition-transform" style="margin-left: 5px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            
+        </div>
+          <ul 
+            
+                class="absolute left-0 top-full hidden group-hover/main:block min-w-[220px] bg-white/95 backdrop-blur-md border border-gray-100 shadow-2xl py-2 rounded-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+            >
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/ready" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Готові комплекти </span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">5, 10, 20, 50 кВт</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/sun" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Сонячні панелі</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">в т.ч. бренд А100</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/inventors" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Інвертори</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/ackum" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Акумулятори</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/komlp" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Комплектуючі</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">Кріплення, захист</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/a100" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Бренд А100</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">Ексклюзив</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative group/main list-none" 
+          >
+        
+        <div class="flex items-center justify-between">
+            <a href="/services/" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4">
+                Послуги
+            </a>
+            
+            
+                <svg class="w-4 h-4 opacity-40 group-hover/main:rotate-180 transition-transform" style="margin-left: 5px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            
+        </div>
+          <ul 
+            
+                class="absolute left-0 top-full hidden group-hover/main:block min-w-[220px] bg-white/95 backdrop-blur-md border border-gray-100 shadow-2xl py-2 rounded-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+            >
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/design-and-energy-audit/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Проєктування та Енергоаудит</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/capacity-increase/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Збільшення потужності</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/relocation-of-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Демонтаж та перенесення СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative group/sub list-none px-2"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/service-and-cleaning" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Сервіс,чистка та діагностика</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative group/main list-none" 
+          >
+        
+        <div class="flex items-center justify-between">
+            <a href="/projects" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4">
+                Наші роботи
+            </a>
+            
+            
+        </div>
+      </li>
+      <li class="relative group/main list-none" 
+          >
+        
+        <div class="flex items-center justify-between">
+            <a href="/calculator" class="hover:text-amber-500 transition-colors flex items-center gap-1 py-4">
+                Калькулятор
+            </a>
+            
+            
+        </div>
+      </li>
+  </ul>
+        </div>
+<button 
+                @click="mobileMenuOpen = !mobileMenuOpen"
+                class="lg:hidden p-2 text-gray-600 hover:text-amber-500 transition-colors relative z-[60]"
+                aria-label="Toggle menu"
+            >
+                <svg x-show="!mobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                <svg x-show="mobileMenuOpen" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        <div class="flex items-center gap-4">
+            
+            <div class="relative inline-block text-left" id="phone-dropdown-wrapper">
+                <button type="button" 
+                        onclick="togglePhoneDropdown()"
+                        class="hidden md:block"><div class="flex items-center gap-2 bg-gray-900 hover:bg-yellow-500 text-white px-5 py-2.5 rounded-full font-medium transition-all duration-300 active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="w-5 h-5">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>Зателефонувати</span>
+                    <i data-lucide="chevron-down" id="dropdown-chevron" class="w-4 h-4 transition-transform duration-300"></i>
+                    </div>
+                </button>
+                <button type="button" 
+                        onclick="togglePhoneDropdown()"
+                        class="md:hidden flex items-center gap-2 bg-gray-900 hover:bg-yellow-500 text-white px-0 py-0 rounded-full font-medium transition-all duration-300 active:scale-95" style="min-width: 32px;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone" class="w-5 h-5" style="width: 16px; height: 16px;">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                
+                </button>
+
+                <div id="phone-dropdown" 
+                    class="hidden absolute right-0 mt-8 w-80 glass-panel   rounded-[2rem] p-6 shadow-2xl border border-white/20 z-50 transform origin-top-right transition-all duration-300 opacity-0 scale-95" style="background: white;">
+                    
+                    <div class="space-y-4">
+                        <div class="space-y-1">
+                            <span class="text-[10px] text-gray-400 tracking-widest uppercase block">Консультація менеджера</span>
+                            <a href="tel:+380936743029" class="text-m font-medium hover:text-yellow-500 transition-colors">+38 093 674 30 29</a>
+                        </div>
+
+                        <hr class="border-gray-50">
+
+                        <div class="space-y-1">
+                            <span class="text-[10px] text-gray-400 tracking-widest uppercase block">Продаж обладнання</span>
+                            <a href="tel:+380931953799" class="text-m  font-medium hover:text-yellow-500 transition-colors">+38 093 195 37 99</a>
+                        </div>
+
+                        <hr class="border-gray-50 ">
+
+                        <div class="space-y-1">
+                            <span class="text-[10px] text-gray-400 tracking-widest uppercase block">Графік роботи</span>
+                            <p class="text-sm font-medium  ">Щодня, 9:00 — 20:00</p>
+                        </div>
+
+                        <hr class="border-gray-50">
+
+                        <div class="space-y-1">
+                            <span class="text-[10px] text-gray-400 tracking-widest uppercase block">Напишіть нам</span>
+                            <a href="mailto:info@isolar.com.ua" class="text-sm font-medium hover:text-yellow-500 transition-colors">info@isolar.com.ua</a>
+                        </div>
+
+                        <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-black py-4 rounded-2xl font-semibold transition-all duration-300 active:scale-95 shadow-lg shadow-yellow-400/10 mt-2 btn-open-modal">
+                            Замовити консультацію
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+      
+    </nav>
+
+    <div 
+        x-show="mobileMenuOpen" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-[-20px]"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-200"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-[-20px]"
+        x-cloak
+        class="fixed inset-0 z-50 lg:hidden bg-white/95 backdrop-blur-xl px-6 pt-32 pb-10 overflow-y-auto"
+    >
+        <div class="mx-auto">
+            
+  <ul class="flex flex-col gap-4 text-sm font-medium text-gray-600">
+      <li class="relative list-none border-b border-gray-50 pb-2" 
+          x-data="{ open: false }">
+        
+        <div class="flex items-center justify-between">
+            <a href="/sps/" class="hover:text-amber-500 transition-colors flex items-center gap-1 text-s py-2">
+                Види СЕС
+            </a>
+            
+            
+                <button @click="open = !open" class="p-2 text-gray-400">
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            
+        </div>
+          <ul 
+            
+                x-show="open" x-collapse 
+                class="flex flex-col gap-2 pl-4 mt-2 mb-4"
+            >
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/autonomous-sps" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Автономні СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/hybrid-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Гібридні СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/grid-tied-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Мережеві СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative list-none border-b border-gray-50 pb-2" 
+          x-data="{ open: false }">
+        
+        <div class="flex items-center justify-between">
+            <a href="/sps/" class="hover:text-amber-500 transition-colors flex items-center gap-1 text-s py-2">
+                СЕС під ключ
+            </a>
+            
+            
+                <button @click="open = !open" class="p-2 text-gray-400">
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            
+        </div>
+          <ul 
+            
+                x-show="open" x-collapse 
+                class="flex flex-col gap-2 pl-4 mt-2 mb-4"
+            >
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/home-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Для дому</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/osbb-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Для ОСББ</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/business-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Для бізнесу</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/sps/reserve-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span  style="font-weight: bold; color: black;" >Резервне живлення</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">СНЕ для квартир/офісів</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative list-none border-b border-gray-50 pb-2" 
+          x-data="{ open: false }">
+        
+        <div class="flex items-center justify-between">
+            <a href="/products" class="hover:text-amber-500 transition-colors flex items-center gap-1 text-s py-2">
+                Каталог
+            </a>
+            
+            
+                <button @click="open = !open" class="p-2 text-gray-400">
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            
+        </div>
+          <ul 
+            
+                x-show="open" x-collapse 
+                class="flex flex-col gap-2 pl-4 mt-2 mb-4"
+            >
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/ready" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Готові комплекти </span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">5, 10, 20, 50 кВт</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/sun" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Сонячні панелі</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">в т.ч. бренд А100</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/inventors" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Інвертори</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/ackum" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Акумулятори</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/komlp" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Комплектуючі</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">Кріплення, захист</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/catalog/a100" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Бренд А100</span>
+                          
+                          
+                            <span class="block font-normal text-[12px] opacity-80">Ексклюзив</span>
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative list-none border-b border-gray-50 pb-2" 
+          x-data="{ open: false }">
+        
+        <div class="flex items-center justify-between">
+            <a href="/services/" class="hover:text-amber-500 transition-colors flex items-center gap-1 text-s py-2">
+                Послуги
+            </a>
+            
+            
+                <button @click="open = !open" class="p-2 text-gray-400">
+                    <svg :class="open ? 'rotate-180' : ''" class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+            
+        </div>
+          <ul 
+            
+                x-show="open" x-collapse 
+                class="flex flex-col gap-2 pl-4 mt-2 mb-4"
+            >
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/design-and-energy-audit/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Проєктування та Енергоаудит</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/capacity-increase/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Збільшення потужності</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/relocation-of-sps/" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Демонтаж та перенесення СЕС</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+              <li class="relative list-none"
+                  >
+                
+                <div class="flex items-center justify-between">
+                    <a href="/services/service-and-cleaning" class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl hover:bg-amber-50 hover:text-amber-600 transition-all">
+                        <div class="flex flex-col items-start">
+                          
+                          <span >Сервіс,чистка та діагностика</span>
+                          
+                          
+                        </div>
+                    </a>
+                    
+                </div>
+              </li>
+          </ul>
+      </li>
+      <li class="relative list-none border-b border-gray-50 pb-2" 
+          x-data="{ open: false }">
+        
+        <div class="flex items-center justify-between">
+            <a href="/projects" class="hover:text-amber-500 transition-colors flex items-center gap-1 text-s py-2">
+                Наші роботи
+            </a>
+            
+            
+        </div>
+      </li>
+      <li class="relative list-none border-b border-gray-50 pb-2" 
+          x-data="{ open: false }">
+        
+        <div class="flex items-center justify-between">
+            <a href="/calculator" class="hover:text-amber-500 transition-colors flex items-center gap-1 text-s py-2">
+                Калькулятор
+            </a>
+            
+            
+        </div>
+      </li>
+  </ul>
+        </div>
+    </div>
+</header>
+  </header>
+  <main class=" not-home-page ">
+    
+
+<article class="py-32 px-6" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 reveal">
+                <div class="flex items-center gap-3 text-sm text-gray-500 font-light">
+                    
+    
+        
+    
+        
+    
+
+    
+    
+        
+        
+        
+
+        
+            
+            <a href="/" class="hover:text-amber-600 transition-colors">
+                Головна
+            </a>
+        
+        
+    
+            
+    
+
+    
+    
+        
+        
+        
+            <span class="text-gray-300">/</span>
+        
+
+        
+            
+            <a href="/journal/" class="hover:text-amber-600 transition-colors">
+                Insights
+            </a>
+        
+        
+    
+            
+    
+
+    
+    
+        
+        
+        
+            <span class="text-gray-300">/</span>
+        
+
+        
+            
+            <span class="text-gray-800 font-medium" itemprop="name">                     
+                Inverters, Explained: Quiet Performance Under Pressure
+            </span>
+        
+        
+    
+
+                </div>
+                
+                
+                <a href="/journal/" class="text-sm font-medium flex items-center gap-2 border-b border-black pb-1 hover:text-amber-600 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                    Insights
+                </a>
+                
+                
+            </div>
+
+             
+        <div class="article-layout grid gap-10 items-start">
+            <div class="reveal">
+                <div class="flex items-center justify-between gap-6 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-medium text-amber-600" itemprop="articleSection">
+                            Technology
+                        </span>
+                        <span class="text-xs text-gray-400 tracking-widest uppercase">
+                            Guide
+                        </span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-2 text-xs text-gray-400 tracking-widest uppercase">
+                        <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>8 min read</span>
+                    </div>
+                </div>
+
+                <h1 class="text-5xl lg:text-6xl font-light tracking-tight leading-[1.06] mb-6" itemprop="headline">
+                    
+                     
+                    
+                    
+                        Inverters, 
+                    
+                        Explained: 
+                    
+                        Quiet 
+                    
+                        Performance 
+                    
+                    <span class="solar-gradient-text italic font-medium">
+                        
+                        Under 
+                        
+                        Pressure 
+                        
+                    </span>
+                </h1>
+
+                <p class="text-gray-500 font-light leading-relaxed text-lg max-w-2xl mb-8" itemprop="description">
+                    A practical guide to sizing and features that matter in real homes.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-10" aria-label="Tags">
+                    
+                    <span class="glass-card px-3 py-1.5 rounded-full text-xs font-medium">Performance</span>
+                    
+                    <span class="glass-card px-3 py-1.5 rounded-full text-xs font-medium">Planning</span>
+                    
+                </div>
+
+                <div class="aspect-[16/9] rounded-[2.5rem] overflow-hidden glass-panel p-4">
+                    <img src="https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&amp;fit=crop&amp;q=80&amp;w=900" 
+                         alt="Architectural workspace with plans and material samples" 
+                         class="w-full h-full object-cover rounded-[2rem]"
+                         itemprop="image"
+                         fetchpriority="high">
+                </div>
+            </div>
+        </div>
+        <div class="mt-12 article-layout grid gap-10 items-start">
+            <article class="reveal">
+                <div class="glass-panel rounded-[2.5rem] p-6 md:p-10 md:p-12">
+                    <div class="space-y-4 text-gray-600 font-light leading-relaxed">
+                         
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</article>
+
+  </main>
+
+  <footer class="py-20 px-6 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-20">
+        <div class="col-span-2">
+            <div class="flex items-center gap-2 mb-8">
+                <div class="w-6 h-6 rounded-full bg-amber-400"></div>
+                <span class="text-lg font-medium tracking-tight">A100</span>
+            </div>
+            <p class="text-gray-400 font-light max-w-sm">
+                Робимо Україну енергонезалежною та екологічно безпечною
+            </p>
+        </div>
+
+        <div>
+            <h5 class="font-medium mb-8">Меню</h5>
+            <ul class="space-y-4 text-sm text-gray-500 font-light">
+                
+                <li><a href="/#philosophy" class="hover:text-amber-500 transition-colors">Філософія</a></li>
+                
+                <li><a href="/#systems" class="hover:text-amber-500 transition-colors">Системи</a></li>
+                
+                <li><a href="/#solutions" class="hover:text-amber-500 transition-colors">Рішення</a></li>
+                
+                <li><a href="/journal" class="hover:text-amber-500 transition-colors">Блог</a></li>
+                
+            </ul>
+        </div>
+
+        <div>
+            <h5 class="font-medium mb-8">Соцмережі</h5>
+            <ul class="space-y-4 text-sm text-gray-500 font-light">
+                
+                <li><a href="/" target="_blank" class="hover:text-amber-500 transition-colors">Instagram</a></li>
+                
+                <li><a href="/" target="_blank" class="hover:text-amber-500 transition-colors">LinkedIn</a></li>
+                
+                <li><a href="/" target="_blank" class="hover:text-amber-500 transition-colors">Twitter</a></li>
+                
+            </ul>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 pt-10 border-t border-gray-50 text-xs text-gray-400 tracking-widest uppercase">
+        <p>&copy; 2026 А100 СЕС Запоріжжя. Всі права захищені.</p>
+        <div class="flex gap-10">
+            
+                <a href="/privacy-policy" target="_blank" class="hover:text-amber-500 transition-colors">Політика конфіденційності</a>
+            
+        </div>
+    </div>
+</footer>
+
+  <div id="orderModal" role="dialog" aria-modal="true" aria-labelledby="mpName">
+
+  <div id="modalBackdrop"></div>
+
+  <div id="modalPanel">
+
+    
+    <button id="modalClose" aria-label="Закрити"
+      style="position:absolute;top:1.25rem;right:1.25rem;z-index:10;width:2.25rem;height:2.25rem;border-radius:9999px;background:rgba(255,255,255,.85);border:1px solid #f3f4f6;display:flex;align-items:center;justify-content:center;color:#9ca3af;cursor:pointer;">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+
+    
+    <div style="display:flex;justify-content:center;padding:1rem 0 .25rem;" class="sm:hidden">
+      <div style="width:2.5rem;height:.25rem;border-radius:9999px;background:#e5e7eb;"></div>
+    </div>
+
+    <div style="padding:1.5rem 1.5rem 2rem;" class="sm:!p-10">
+
+      
+      <div style="margin-bottom:1.75rem;padding-bottom:1.75rem;border-bottom:1px solid #f3f4f6;">
+        <span style="display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .85rem;border-radius:9999px;background:#f0fdf4;color:#15803d;font-size:.65rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.9rem;">
+          <span style="width:.45rem;height:.45rem;border-radius:9999px;background:#22c55e;display:inline-block;animation:pulse 2s infinite;"></span>
+          Завжди на зв'язку
+        </span>
+        <h2 id="mpName" style="font-size:clamp(1.3rem,4vw,1.7rem);font-weight:300;line-height:1.3;letter-spacing:-.02em;margin-bottom:.6rem;color:#111827;">
+          Залиште заявку —
+          <span style="background:linear-gradient(135deg,#f59e0b,#fbbf24,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:italic;font-weight:500;">ми відповімо.</span>
+        </h2>
+        <p style="font-size:.875rem;color:#6b7280;font-weight:300;line-height:1.65;max-width:30rem;">
+          Залиште заявку, і наші фахівці зв'яжуться з вами, щоб відповісти на всі ваші питання та допомогти.
+        </p>
+      </div>
+
+      
+      <div style="display:grid;gap:2rem;" class="sm:grid-cols-[1fr_auto]">
+
+        
+        <div>
+          <p style="font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#9ca3af;margin-bottom:1rem;">Ваші дані</p>
+          <form id="orderForm" novalidate style="display:flex;flex-direction:column;gap:.9rem;">
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.9rem;">
+              <div>
+                <label style="display:block;font-size:.8rem;font-weight:500;color:#374151;margin-bottom:.35rem;">Ім'я <span style="color:#f59e0b;">*</span></label>
+                <input name="nm" type="text" required autocomplete="name" placeholder="Олена Коваль" class="lm-input">
+                <p class="ferr" style="font-size:.7rem;color:#ef4444;margin-top:.3rem;display:none;"></p>
+              </div>
+              <div>
+                <label style="display:block;font-size:.8rem;font-weight:500;color:#374151;margin-bottom:.35rem;">Телефон <span style="color:#f59e0b;">*</span></label>
+                <input name="ph" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+38 (050) 000-0000" class="lm-input">
+                <p class="ferr" style="font-size:.7rem;color:#ef4444;margin-top:.3rem;display:none;"></p>
+              </div>
+            </div>
+
+            <div>
+              <label style="display:block;font-size:.8rem;font-weight:500;color:#374151;margin-bottom:.35rem;">Email <span style="color:#f59e0b;">*</span></label>
+              <input name="em" type="email" required autocomplete="email" inputmode="email" placeholder="olena@mail.com" class="lm-input">
+              <p class="ferr" style="font-size:.7rem;color:#ef4444;margin-top:.3rem;display:none;"></p>
+            </div>
+
+            <div>
+              <label style="display:block;font-size:.8rem;font-weight:500;color:#374151;margin-bottom:.35rem;">Коментар</label>
+              <textarea name="notes" rows="3" placeholder="Зручний час, тип покриття даху…" class="lm-input" style="resize:none;"></textarea>
+            </div>
+
+            
+            <div>
+              <label style="display:flex;align-items:flex-start;gap:.65rem;cursor:pointer;">
+                <div id="cbBox" class="cb-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
+                       fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <input id="cbInput" type="checkbox" style="position:absolute;opacity:0;pointer-events:none;">
+                <span style="font-size:.75rem;color:#6b7280;font-weight:300;line-height:1.6;padding-top:.05rem;">
+                  Я даю згоду на обробку моїх персональних даних відповідно до
+                  <a href="privacy-policy.html" target="_blank" style="color:#d97706;font-weight:500;">Політики конфіденційності</a>.
+                  <span style="color:#f59e0b;">*</span>
+                </span>
+              </label>
+              <p id="cbErr" style="font-size:.7rem;color:#ef4444;margin-top:.35rem;padding-left:1.85rem;display:none;">
+                Будь ласка, підтвердьте згоду.
+              </p>
+            </div>
+
+            <div id="fStatus" style="display:none;border-radius:.75rem;padding:.75rem 1rem;font-size:.825rem;"></div>
+
+            <button id="fSubmit" type="submit"
+              style="width:100%;background:#111827;color:#fff;padding:.95rem 1.5rem;border-radius:9999px;font-size:.875rem;font-weight:500;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:.5rem;box-shadow:0 8px 24px rgba(0,0,0,.12);transition:background .15s;">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Залишити заявку
+            </button>
+
+            <p style="text-align:center;font-size:.68rem;color:#9ca3af;">
+              Поля, позначені <span style="color:#f59e0b;">*</span>, є обов'язковими. Відповідаємо протягом 24 год.
+            </p>
+          </form>
+        </div>
+
+      
+
+      </div>
+    </div>
+
+    
+    <div id="orderSuccess">
+      <div style="width:4rem;height:4rem;border-radius:9999px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;">
+        <i data-lucide="check" style="width:2rem;height:2rem;color:#22c55e;"></i>
+      </div>
+      <h3 style="font-size:1.4rem;font-weight:500;margin-bottom:.6rem;color:#111827;">Заявку отримано!</h3>
+      <p style="font-size:.875rem;color:#6b7280;font-weight:300;line-height:1.6;max-width:17rem;">
+        Олена зв'яжеться з вами впродовж 24 годин, щоб обговорити деталі та терміни.
+      </p>
+      <button id="successClose"
+        style="margin-top:1.75rem;background:#111827;color:#fff;padding:.7rem 2rem;border-radius:9999px;font-size:.875rem;font-weight:500;border:none;cursor:pointer;">
+        Закрити
+      </button>
+    </div>
+
+  </div>
+</div>
+<script>
+  lucide.createIcons();
+
+   
+  const modal    = document.getElementById('orderModal');
+  const backdrop = document.getElementById('modalBackdrop');
+  const form     = document.getElementById('orderForm');
+  const fSubmit  = document.getElementById('fSubmit');
+  const fStatus  = document.getElementById('fStatus');
+  const success  = document.getElementById('orderSuccess');
+  const cbBox    = document.getElementById('cbBox');
+  const cbInput  = document.getElementById('cbInput');
+  const cbErr    = document.getElementById('cbErr');
+
+   
+  cbBox.addEventListener('click', () => {
+    cbInput.checked = !cbInput.checked;
+    cbBox.classList.toggle('on', cbInput.checked);
+    if (cbInput.checked) cbErr.style.display = 'none';
+  });
+
+  
+   
+  function openModal(d) {
+  
+    form.reset(); clearErrs();
+    fStatus.style.display = 'none';
+    success.classList.remove('show');
+    cbBox.classList.remove('on'); cbInput.checked = false;
+    fSubmit.disabled = false;
+    if (d != null){
+    fSubmit.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Залишити заявку';
+
+    document.getElementById('mpFullName').textContent = d.name;
+    document.getElementById('mpCat').textContent      = d.cat;
+    document.getElementById('mpDesc').textContent     = d.desc;
+    
+
+     const thumb = document.getElementById('mpThumb');
+    thumb.innerHTML = '';
+    
+      if (d.img) {
+        const img = document.createElement('img');
+        img.src = d.img; img.alt = d.name;
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        thumb.appendChild(img);
+      } else {
+        thumb.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="color:#d1d5db"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>';
+      }
+    } 
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+   
+  function closeModal() {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('successClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+   
+  function cardData(c) {
+    return { name: c.dataset.name||'', cat: c.dataset.category||'',
+             
+             img: c.dataset.img||'', desc: c.dataset.desc||'' };
+  }
+  document.querySelectorAll('[data-name]').forEach(card => {
+    card.addEventListener('click', () => openModal(cardData(card)));
+  });
+  document.querySelectorAll('.btn-open-modal').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const card = null;
+       openModal(card);
+    });
+  });
+
+   
+  function clearErrs() {
+    form.querySelectorAll('.lm-input').forEach(i => i.classList.remove('err'));
+    form.querySelectorAll('.ferr').forEach(p => p.style.display = 'none');
+    cbErr.style.display = 'none';
+  }
+  function fieldErr(inp, msg) {
+    inp.classList.add('err');
+    const p = inp.parentElement.querySelector('.ferr');
+    if (p) { p.textContent = msg; p.style.display = 'block'; }
+  }
+  function validate() {
+    clearErrs(); let ok = true;
+    const nm = form.querySelector('[name="nm"]');
+    const ph = form.querySelector('[name="ph"]');
+    const em = form.querySelector('[name="em"]');
+    if (!nm.value.trim()) { fieldErr(nm, "Будь ласка, вкажіть ваше ім'я."); ok = false; }
+    if (!ph.value.trim()) { fieldErr(ph, 'Будь ласка, вкажіть телефон.');    ok = false; }
+    if (!/\S+@\S+\.\S+/.test(em.value)) { fieldErr(em, 'Введіть коректний email.'); ok = false; }
+    if (!cbInput.checked) { cbErr.style.display = 'block'; ok = false; }
+    return ok;
+  }
+
+   
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validate()) return;
+    fSubmit.disabled = true;
+    fSubmit.innerHTML = '<svg style="animation:spin 1s linear infinite;width:1rem;height:1rem;" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" stroke-dasharray="32" stroke-dashoffset="12"/></svg>&nbsp;Надсилаємо…';
+    await new Promise(r => setTimeout(r, 1400));  
+    success.classList.add('show');
+    lucide.createIcons({ nodes: [success] });
+  });
+
+  function togglePhoneDropdown() {
+    const dropdown = document.getElementById('phone-dropdown');
+    const chevron = document.getElementById('dropdown-chevron');
+    
+    if (dropdown.classList.contains('hidden')) {
+        
+        dropdown.classList.remove('hidden');
+        setTimeout(() => {
+            dropdown.classList.remove('opacity-0', 'scale-95');
+            dropdown.classList.add('opacity-100', 'scale-100');
+            chevron.classList.add('rotate-180');
+        }, 10);
+    } else {
+        
+        dropdown.classList.remove('opacity-100', 'scale-100');
+        dropdown.classList.add('opacity-0', 'scale-95');
+        chevron.classList.remove('rotate-180');
+        setTimeout(() => {
+            dropdown.classList.add('hidden');
+        }, 300);
+    }
+}
+
+
+window.addEventListener('click', function(e) {
+    const wrapper = document.getElementById('phone-dropdown-wrapper');
+    const dropdown = document.getElementById('phone-dropdown');
+    const chevron = document.getElementById('dropdown-chevron');
+    
+    if (!wrapper.contains(e.target)) {
+        dropdown.classList.remove('opacity-100', 'scale-100');
+        dropdown.classList.add('opacity-0', 'scale-95');
+        chevron.classList.remove('rotate-180');
+        setTimeout(() => {
+            dropdown.classList.add('hidden');
+        }, 300);
+    }
+});
+  </script>
+
+</body>
+</html>

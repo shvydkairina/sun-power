@@ -1,0 +1,4 @@
+baseURL = 'https://bhvl-sun-power.pages.dev/'
+languageCode = 'en-us'
+title = 'A100 СЕС Запоріжжя'
+theme = 'sun-power-theme-v1'

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Performance on A100 СЕС Запоріжжя</title>
+    <link>http://localhost:1313/tags/performance/</link>
+    <description>Recent content in Performance on A100 СЕС Запоріжжя</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 22 Jan 2026 09:00:00 +0200</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/performance/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Beyond the Grid: Achieving True Independence</title>
+      <link>http://localhost:1313/journal/beyond-the-grid/</link>
+      <pubDate>Thu, 22 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/beyond-the-grid/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>The Quiet Revolution of Smart Energy Storage</title>
+      <link>http://localhost:1313/journal/the-quiet-revolution/</link>
+      <pubDate>Tue, 20 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/the-quiet-revolution/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Performance Without Compromise: Measuring Real Output</title>
+      <link>http://localhost:1313/journal/perfomance-without/</link>
+      <pubDate>Sun, 18 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/perfomance-without/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Inverters, Explained: Quiet Performance Under Pressure</title>
+      <link>http://localhost:1313/journal/inverters-explained/</link>
+      <pubDate>Sat, 17 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/inverters-explained/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

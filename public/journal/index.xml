@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Insights on A100 СЕС Запоріжжя</title>
+    <link>http://localhost:1313/journal/</link>
+    <description>Recent content in Insights on A100 СЕС Запоріжжя</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 25 Jan 2026 09:00:00 +0200</lastBuildDate>
+    <atom:link href="http://localhost:1313/journal/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Architectural Integration of Solar Glass</title>
+      <link>http://localhost:1313/journal/the-architectural-integration/</link>
+      <pubDate>Sun, 25 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/the-architectural-integration/</guid>
+      <description>&lt;h2 id=&#34;1-start-with-the-envelope&#34;&gt;1) Start with the envelope&lt;/h2&gt;&#xA;&lt;p&gt;Solar glass works best when the home is treated as a calm energy envelope. Begin with the roof geometry, shading profile, and an honest load plan. When you know where the sun is, you can decide where the glass belongs.&lt;/p&gt;&#xA;&lt;p&gt;The architectural question is not “How many panels fit?” but “Which surfaces can carry energy without interrupting proportion?” That framing leads to layouts that feel intentional.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Beyond the Grid: Achieving True Independence</title>
+      <link>http://localhost:1313/journal/beyond-the-grid/</link>
+      <pubDate>Thu, 22 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/beyond-the-grid/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Material Choices That Elevate Both Form and Impact</title>
+      <link>http://localhost:1313/journal/material-choices/</link>
+      <pubDate>Thu, 22 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/material-choices/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>The Quiet Revolution of Smart Energy Storage</title>
+      <link>http://localhost:1313/journal/the-quiet-revolution/</link>
+      <pubDate>Tue, 20 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/the-quiet-revolution/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Performance Without Compromise: Measuring Real Output</title>
+      <link>http://localhost:1313/journal/perfomance-without/</link>
+      <pubDate>Sun, 18 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/perfomance-without/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Inverters, Explained: Quiet Performance Under Pressure</title>
+      <link>http://localhost:1313/journal/inverters-explained/</link>
+      <pubDate>Sat, 17 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/inverters-explained/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>A Modern Loft, Reimagined for All-Weather Resilience</title>
+      <link>http://localhost:1313/journal/modern-loft/</link>
+      <pubDate>Mon, 12 Jan 2026 09:00:00 +0200</pubDate>
+      <guid>http://localhost:1313/journal/modern-loft/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>
