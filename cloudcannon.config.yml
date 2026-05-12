@@ -1,0 +1,39 @@
+paths:
+  static: static
+  uploads: static/uploads
+timezone: Europe/Kiev
+markdown:
+  engine: commonmark
+  options:
+    gfm: true
+    linkify: false
+    table: false
+    strikethrough: false
+    subscript: false
+    superscript: false
+    heading_ids: false
+    breaks: false
+    xhtml: false
+    attributes: false
+    typographer: false
+    treat_indentation_as_code: true
+_snippets_imports:
+  hugo:
+    exclude:
+      - hugo_instagram
+collections_config:
+  content:
+    path: content
+    icon: wysiwyg
+  themes:
+    path: themes
+    icon: cheer
+  themes_sun_power_theme_v1_archetypes:
+    path: themes/sun-power-theme-v1/archetypes
+    icon: home_improvement_and_tools
+  themes_sun_power_theme_v1_content:
+    path: themes/sun-power-theme-v1/content
+    icon: sentiment_content
+  themes_sun_power_theme_v1_layouts:
+    path: themes/sun-power-theme-v1/layouts
+    icon: responsive_layout
